@@ -82,6 +82,16 @@ NIGHTSCOUT_URL=https://your-site.example NIGHTSCOUT_TOKEN=... nightscout-mcp
 
 For a local client over stdio, set `MCP_TRANSPORT=stdio`.
 
+Or with Docker. GitHub Actions builds `ghcr.io/jwoglom/nightscout-mcp/nightscout-mcp`
+on every push to main (tags `main` and `sha-<short>`) and on `v*` tags:
+
+```sh
+docker run --rm -p 8080:8080 \
+  -e NIGHTSCOUT_URL=https://your-site.example -e NIGHTSCOUT_TOKEN=... \
+  -e MCP_ALLOWED_HOSTS=localhost:8080 \
+  ghcr.io/jwoglom/nightscout-mcp/nightscout-mcp:main
+```
+
 ## Development
 
 ```sh
